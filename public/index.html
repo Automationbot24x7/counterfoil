@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e37">
+  <title>Counterfoil · Receipt checker</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to tickets</a>
+  <header><div class="wrap mast">
+    <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Counterfoil</div>
+    <nav aria-label="Workspace">
+      <button id="counter">Counter</button>
+      <button id="report">Shift report</button>
+    </nav>
+    <div class="modes"><button id="network">Check Mainnet</button><button id="switch">Open live till</button></div>
+  </div></header>
+  <main id="app" class="wrap" tabindex="-1"><p role="status">Opening the counter…</p></main>
+  <footer class="wrap"><span>Counterfoil &nbsp; / &nbsp; Independent Pi™ payment checks</span><div><button id="help">How it works</button><a href="/privacy" target="_blank" rel="noopener">Privacy</a></div></footer>
+  <dialog id="modal" aria-labelledby="title"></dialog>
+  <div id="notice" role="status"></div>
+  <div id="reader" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+</body></html>

@@ -1,0 +1,18 @@
+title: Counterfoil
+eyebrow: Local receipt checker
+description: Check Pi payments against shop tickets. Start with a practice counter that uses invented receipts.
+footer_hint: Use one trusted machine per shop. Never enter a passphrase or secret key.
+output_file: .env
+after_save: Open the counter and try a reused receipt. For real checks, open the live till and enter only a public receiving address.
+fields:
+  - name: MAINNET_ENABLED
+    label: Mainnet access
+    type: select
+    required: true
+    default: "on"
+    help: Allow read-only requests to api.mainnet.minepi.com or use practice mode alone. No wallet connection.
+    options:
+      - label: Allow read-only checks
+        value: "on"
+      - label: Practice only
+        value: "off"

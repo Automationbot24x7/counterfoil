@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:04,460
+Two iced lattes. One receipt.
+Would you hand over both?
+
+2
+00:00:04,500 --> 00:00:09,960
+Counterfoil helps shopkeepers
+check Pi payments at the counter.
+
+3
+00:00:10,000 --> 00:00:14,660
+Both coffees cost 1.25 Pi.
+Try using the same receipt twice.
+
+4
+00:00:14,700 --> 00:00:19,360
+Ticket #102 already used
+this transaction ID.
+
+5
+00:00:19,400 --> 00:00:25,260
+Ticket #104 stays open.
+The shift total stays at 2.70 Pi.
+
+6
+00:00:25,300 --> 00:00:30,260
+One new payment must match the shop,
+price, time and ticket memo.
+
+7
+00:00:30,300 --> 00:00:35,060
+The shift total reaches 3.95 Pi.
+
+8
+00:00:35,100 --> 00:00:39,260
+Another latte gets its own ticket
+and payment memo.
+
+9
+00:00:39,300 --> 00:00:43,260
+What if the customer’s wallet
+sends the payment without a memo?
+
+10
+00:00:43,300 --> 00:00:48,060
+Look up the full transaction ID.
+Price alone cannot settle the sale.
+
+11
+00:00:48,100 --> 00:00:54,160
+The cashier checks the wallet and sale.
+The till checks the receipt again.
+
+12
+00:00:54,200 --> 00:00:58,060
+Ticket #105 records a cashier match.
+
+13
+00:00:58,100 --> 00:01:03,960
+Of the 5.20 Pi total, 3.95 Pi matched
+by memo. The cashier assigned 1.25 Pi.
+
+14
+00:01:04,000 --> 00:01:09,260
+To open a live till, use the shop’s
+public address. Keep wallet secrets out.
+
+15
+00:01:09,300 --> 00:01:14,460
+Anyone can check Mainnet here
+without connecting a wallet.
+
+16
+00:01:14,500 --> 00:01:20,360
+A second lookup confirms a payment.
+This ledger closed at 14:49:24 UTC.
+
+17
+00:01:20,400 --> 00:01:26,960
+Ten seconds later the ledger advanced.
+18 of 34 direct payments had no memo.
+
+18
+00:01:27,000 --> 00:01:31,460
+A real transfer needs a cashier check.
+A tiny price difference stops a match.
+
+19
+00:01:31,500 --> 00:01:35,960
+After a simulated assignment, the till
+blocks reuse in the next shift.
+
+20
+00:01:36,000 --> 00:01:39,610
+The practice total survived a restart
+and a replacement of the container.
+
+21
+00:01:39,650 --> 00:01:43,260
+All 42 tests passed. SoloHost also
+validated the install configuration.
+
+22
+00:01:43,300 --> 00:01:47,960
+Counterfoil. One transfer counts once
+on this till.

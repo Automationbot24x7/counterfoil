@@ -1,0 +1,5 @@
+.desk/
+*.sqlite*
+.env*
+node_modules/
+*.log

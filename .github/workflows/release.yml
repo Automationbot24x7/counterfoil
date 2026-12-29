@@ -1,0 +1,64 @@
+name: Counterfoil 1.0.0 release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+env:
+  IMAGE: ghcr.io/automationbot24x7/counterfoil
+  VERSION: 1.0.0
+jobs:
+  build:
+    if: github.repository == 'Automationbot24x7/counterfoil' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build and test the packaged runtime
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          tag="$IMAGE:$VERSION-$ARCH"
+          docker build --provenance=false --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$tag" .
+          test "$(docker image inspect "$tag" --format '{{.Architecture}}')" = "$ARCH"
+          docker run --rm --mount "type=bind,source=$PWD/test,target=/app/test,readonly" "$tag" node --test 'test/*.test.mjs'
+          docker run -d --name receipt-test -p 127.0.0.1:14387:4387 -e MAINNET_ENABLED=off "$tag"
+          curl --retry 10 --retry-connrefused --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:14387/health | grep -Fx ready
+          curl -fsS http://127.0.0.1:14387/ | grep -q 'Counterfoil'
+          docker stop receipt-test
+      - name: Publish the tested platform image
+        env:
+          GH_PACKAGES: ${{ secrets.GITHUB_TOKEN }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_PACKAGES" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$VERSION-$ARCH"
+          docker logout ghcr.io
+  index:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Assemble and verify both architectures
+        env:
+          GH_PACKAGES: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_PACKAGES" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
+          docker buildx imagetools inspect "$IMAGE:$VERSION" --raw | jq -e '([.manifests[].platform.architecture]|sort) == ["amd64","arm64"]'
+          docker logout ghcr.io

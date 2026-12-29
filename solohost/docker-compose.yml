@@ -1,0 +1,20 @@
+services:
+  counterfoil:
+    image: ghcr.io/automationbot24x7/counterfoil:1.0.0
+    restart: unless-stopped
+    labels:
+      pi.ui.primary: "true"
+    ports:
+      - "127.0.0.1:14387:4387"
+    environment:
+      MAINNET_ENABLED: "${MAINNET_ENABLED}"
+    volumes:
+      - counterfoil_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4387/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      timeout: 5s
+      interval: 30s
+      start_period: 10s
+      retries: 3
+volumes:
+  counterfoil_data:
