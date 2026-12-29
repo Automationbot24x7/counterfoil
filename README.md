@@ -59,7 +59,15 @@ Pi™ and Pi Network™ are trademarks of Pi Community Company. Counterfoil is i
 
 ## Installation files
 
-The [SoloHost package](solohost/) maps port 14387 to the counter and keeps the database in a named volume. The installer offers a practice-only mode. The published image is intended for Linux containers on amd64 and arm64.
+The [SoloHost package](solohost/) maps loopback port 14387 to the counter and keeps the database in a named volume. The installer offers a practice-only mode. [Version 1.0.0](https://github.com/users/Automationbot24x7/packages/container/package/counterfoil) supports Linux containers on amd64 and arm64.
+
+To use the published image outside SoloHost, run this from a clean copy of the project with Docker Compose. The command below starts the counter in practice-only mode. To allow read-only Mainnet requests, replace `off` with `on` before running it. Keep the port and volume mapping in the supplied file.
+
+```sh
+MAINNET_ENABLED=off docker compose -f solohost/docker-compose.yml up -d
+```
+
+The [release run](https://github.com/Automationbot24x7/counterfoil/actions/runs/52549077573) built and tested the two platforms independently. The image index digest is `sha256:17ce10348d43695ccc8a01f156b78b3802a78a21fca261a9dc4fbba183650431`.
 
 [Counter](docs/01-Counter.jpg) · [Public ledger sample](docs/05-Mainnet-check.jpg) · [Phone layout](docs/07-Mobile.jpg)
 
