@@ -54,7 +54,8 @@ test('Two tickets checking a single unclaimed transfer cannot both assign it',as
   const r=row(b,'noMemo');store.rows=[r];const hash=r.transaction_hash;
   const c=await act('check',b,{hash,id:1}),d=await act('check',c,{hash,id:2});
   assert.equal(d.orders.filter(x=>x.candidate).length,2);assert.equal(d.total,'0.00');
-  const settled=await act('confirm',d,{id:1,hash,ack:'yes'});
+  await assert.rejects(act('confirm',d,{id:1,hash,ack:'yes'}),/ticket number/);
+  const settled=await act('confirm',d,{id:1,choice:'1',hash,ack:'yes'});
   assert.equal(settled.orders[0].flag.kind,'reused');assert.ok(!settled.orders[0].candidate);
   await assert.rejects(act('confirm',settled,{id:2,hash,ack:'yes'}),/wallet/);
   assert.equal(settled.total,'1.25');

@@ -1,6 +1,6 @@
 services:
   counterfoil:
-    image: ghcr.io/automationbot24x7/counterfoil:1.0.0
+    image: ghcr.io/automationbot24x7/counterfoil:1.1.0
     restart: unless-stopped
     labels:
       pi.ui.primary: "true"

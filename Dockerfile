@@ -12,11 +12,11 @@ RUN set -eu; \
 FROM scratch
 LABEL org.opencontainers.image.title="Counterfoil" \
       org.opencontainers.image.description="A local receipt checker for shopkeepers" \
-      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.version="1.1.0" \
       org.opencontainers.image.source="https://github.com/Automationbot24x7/counterfoil"
 COPY --from=runtime /runtime/ /
 WORKDIR /app
-COPY package.json server.mjs service.mjs network.mjs desk.mjs LICENSE ./
+COPY package.json server.mjs service.mjs network.mjs desk.mjs arrivals.mjs history.mjs LICENSE ./
 COPY public ./public
 COPY notices ./notices
 USER node

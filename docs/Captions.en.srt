@@ -1,107 +1,104 @@
 1
-00:00:00,000 --> 00:00:04,460
-Two iced lattes. One receipt.
-Would you hand over both?
+00:00:00,000 --> 00:00:05,000
+Two lattes cost 2.50 Pi. The café receives 2.50 Pi.
+Can the cashier hand over both drinks?
 
 2
-00:00:04,500 --> 00:00:09,960
-Counterfoil helps shopkeepers
-check Pi payments at the counter.
+00:00:05,000 --> 00:00:10,000
+Both payments name ticket 104.
+Ticket 105 has no matching receipt.
 
 3
-00:00:10,000 --> 00:00:14,660
-Both coffees cost 1.25 Pi.
-Try using the same receipt twice.
+00:00:10,000 --> 00:00:15,000
+After a separate check, the cashier counts one.
+The extra 1.25 Pi stays out of sales.
 
 4
-00:00:14,700 --> 00:00:19,360
-Ticket #102 already used
-this transaction ID.
+00:00:15,000 --> 00:00:20,000
+Counterfoil runs inside Pi Desktop via SoloHost.
+Here it checks public Pi Mainnet records.
 
 5
-00:00:19,400 --> 00:00:25,260
-Ticket #104 stays open.
-The shift total stays at 2.70 Pi.
+00:00:20,000 --> 00:00:26,000
+Select Run live check. Counterfoil samples payments
+and looks up two public transfers by ID.
 
 6
-00:00:25,300 --> 00:00:30,260
-One new payment must match the shop,
-price, time and ticket memo.
+00:00:26,000 --> 00:00:32,000
+Check again. The ledger advances.
+These test tickets were made after the transfers.
 
 7
-00:00:30,300 --> 00:00:35,060
-The shift total reaches 3.95 Pi.
+00:00:32,000 --> 00:00:37,000
+An exact memo matches. Change one character
+and the same transfer fails the check.
 
 8
-00:00:35,100 --> 00:00:39,260
-Another latte gets its own ticket
-and payment memo.
+00:00:37,000 --> 00:00:43,000
+No memo? Hold for review. Even a difference
+of 0.0000001 Pi prevents a match.
 
 9
-00:00:39,300 --> 00:00:43,260
-What if the customer’s wallet
-sends the payment without a memo?
+00:00:43,000 --> 00:00:49,000
+Back at the practice counter, review payment 1.
+Only the ticket named by its memo can qualify.
 
 10
-00:00:43,300 --> 00:00:48,060
-Look up the full transaction ID.
-Price alone cannot settle the sale.
+00:00:49,000 --> 00:00:55,000
+Check the receiving wallet and sale separately.
+The till rechecks the transfer before assigning it.
 
 11
-00:00:48,100 --> 00:00:54,160
-The cashier checks the wallet and sale.
-The till checks the receipt again.
+00:00:55,000 --> 00:01:00,000
+Ticket 104 now counts once.
+The second transfer cannot pay for ticket 105.
 
 12
-00:00:54,200 --> 00:00:58,060
-Ticket #105 records a cashier match.
+00:01:00,000 --> 00:01:05,000
+What if the wallet sends no memo?
+Here, one payment fits two identical lattes.
 
 13
-00:00:58,100 --> 00:01:03,960
-Of the 5.20 Pi total, 3.95 Pi matched
-by memo. The cashier assigned 1.25 Pi.
+00:01:05,000 --> 00:01:11,000
+The till leaves both choices blank.
+The cashier must identify the sale independently.
 
 14
-00:01:04,000 --> 00:01:09,260
-To open a live till, use the shop’s
-public address. Keep wallet secrets out.
+00:01:11,000 --> 00:01:16,000
+Now someone shows a genuine receipt again.
+Try it in the separate practice till.
 
 15
-00:01:09,300 --> 00:01:14,460
-Anyone can check Mainnet here
-without connecting a wallet.
+00:01:16,000 --> 00:01:22,000
+Ticket 102 already used this receipt.
+Ticket 104 stays open. The total stays at 2.70 Pi.
 
 16
-00:01:14,500 --> 00:01:20,360
-A second lookup confirms a payment.
-This ledger closed at 14:49:24 UTC.
+00:01:22,000 --> 00:01:27,000
+A fresh matching payment brings the total to 3.95 Pi.
+One transfer can count only once on this till.
 
 17
-00:01:20,400 --> 00:01:26,960
-Ten seconds later the ledger advanced.
-18 of 34 direct payments had no memo.
+00:01:27,000 --> 00:01:32,000
+Return to the lunch rush. One payment is unassigned.
+One ticket still needs a receipt.
 
 18
-00:01:27,000 --> 00:01:31,460
-A real transfer needs a cashier check.
-A tiny price difference stops a match.
+00:01:32,000 --> 00:01:38,000
+Close the shift. The warning stays visible
+in the archive and in all three CSV exports.
 
 19
-00:01:31,500 --> 00:01:35,960
-After a simulated assignment, the till
-blocks reuse in the next shift.
+00:01:38,000 --> 00:01:44,000
+In a restore test with 10,000 simulated sales,
+a shift 1 receipt was still blocked in shift 301.
 
 20
-00:01:36,000 --> 00:01:39,610
-The practice total survived a restart
-and a replacement of the container.
+00:01:44,000 --> 00:01:50,000
+A live till uses a public receiving address.
+Counterfoil never requests wallet secrets or signs transfers.
 
 21
-00:01:39,650 --> 00:01:43,260
-All 42 tests passed. SoloHost also
-validated the install configuration.
-
-22
-00:01:43,300 --> 00:01:47,960
-Counterfoil. One transfer counts once
-on this till.
+00:01:50,000 --> 00:01:56,000
+Try the lunch rush in Counterfoil on SoloHost.
+The example needs no wallet.

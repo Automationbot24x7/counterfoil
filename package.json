@@ -2,7 +2,7 @@
   "name": "counterfoil-local",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "engines": {"node": ">=24.0.0"},
-  "scripts": {"start":"node server.mjs", "test":"node --test test/*.test.mjs"}
+  "scripts": {"start":"node server.mjs", "test":"node --test test/*.test.mjs", "verify:history":"node test/scale.mjs"}
 }

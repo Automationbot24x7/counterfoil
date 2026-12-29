@@ -12,6 +12,14 @@ export function format(value){
   return (value/10000000n)+'.'+String(value%10000000n).padStart(7,'0').replace(/0{1,5}$/,'').padEnd(2,'0');
 }
 export const lifetime = 30 * 60000;
+// Mainnet commonly returns UTC whole seconds. If the feed provides a more
+// precise timestamp, do not round it back into an earlier ticket window.
+export function receiptTime(value){
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?(?:Z|\+00:00)$/.test(value))return NaN;
+  const t=Date.parse(value);
+  return Number.isFinite(t)&&new Date(t).toISOString().slice(0,19)===value.slice(0,19)?t:NaN;
+}
+export const onOrAfter=(at,start)=>at>=(at%1000===0?Math.floor(start/1000)*1000:start);
 export function createDesk(name, wallet, demo=false, now=Date.now()) {
   return {name,wallet,demo,shift:1,opened:now,orders:[],exceptions:[],events:[],next:1,version:randomUUID(),lastScan:null};
 }
@@ -35,15 +43,27 @@ export function validateRows(rows,book,order,now=Date.now()){
   if (!incoming.length) return ['wrong','This payment did not come from another wallet to this shop.'];
   const spent=book.orders.find(o=>o.payment&&incoming.some(r=>o.payment.hash===r.transaction_hash));
   if(spent) return ['reused','Ticket #'+spent.id+' already used this transfer. Shift total unchanged.',null,spent.id];
+  if(new Set(incoming.map(r=>r.transaction_hash)).size>1)return ['multiple','Multiple transfers use this memo. Check each one in Incoming.'];
   if (rows.length!==1||incoming.length!==1||incoming[0].transaction.operation_count!==1) return ['multiple','Multiple operations. Review the transfer in your wallet.'];
   const r=incoming[0];
-  if (!/^[a-f0-9]{64}$/.test(r.transaction_hash)||r.transaction?.hash!==r.transaction_hash||!r.id) return ['invalid','Incomplete transaction data.'];
-  const time=Date.parse(r.created_at);
-  if (!Number.isFinite(time)||time<Math.floor(order.created/1000)*1000||time>order.until||time>now+30000) return ['time','Payment is outside this ticket’s time window.'];
+  if (typeof r.transaction_hash!=='string'||!/^[a-f0-9]{64}$/.test(r.transaction_hash)||r.transaction?.hash!==r.transaction_hash||!r.id) return ['invalid','Incomplete transaction data.'];
+  const time=receiptTime(r.created_at);
+  if (!Number.isFinite(time)||!onOrAfter(time,order.created)||time>order.until||time>now+30000) return ['time','Payment is outside this ticket’s time window.'];
   let received;
   try{received=units(r.amount)}catch{return ['invalid','The ledger amount is missing or invalid.']}
   if(received!==units(order.amount)) return ['amount','Received '+format(received)+' Pi. Expected '+order.amount+' Pi. Check the difference.'];
   if(!Number.isSafeInteger(r.transaction.ledger)||r.transaction.ledger<1)return ['invalid','Ledger information is missing.'];
+  // A receipt observed before a shift boundary stays with its original report,
+  // even when the next shift opened during the very same ledger second.
+  const seen=book.arrivals?.find(a=>a.hash===r.transaction_hash);
+  if(seen){
+    if(seen.shift!==order.shift)return ['time','This receipt belongs to an earlier shift. Review the original report.'];
+    const none=r.transaction.memo_type==='none'&&!r.transaction.memo;
+    const target=r.transaction.memo_type==='text'?book.orders.find(o=>o.code===r.transaction.memo)?.id:undefined;
+    if(seen.op!==String(r.id)||seen.at!==time||seen.ledger!==r.transaction.ledger||
+       seen.amount!==format(received)||seen.target!==target||none!==(seen.tag==='none'))
+      return ['invalid','This receipt differs from the first observation. Check the receiving wallet.'];
+  }
   if(r.transaction.memo_type==='none' && !r.transaction.memo)
     return ['noMemo','No public memo. Compare the full transaction ID in your own wallet and confirm which sale it belongs to.',r];
   if (r.transaction.memo_type!=='text'||r.transaction.memo!==order.code) return ['memo','No matching text memo for '+order.code+'. Check the original receipt.'];
@@ -51,8 +71,12 @@ export function validateRows(rows,book,order,now=Date.now()){
 }
 export function reconcile(book,order,rows,now=Date.now(),source='lookup'){
   let [kind,message,row,usedBy]=validateRows(rows,book,order,now);
-  const manual=source==='confirm';
-  if(manual){
+  const manual=source==='confirm'||source==='choose';
+  if(source==='choose'){
+    if(kind!=='paid')throw Error('This receipt changed. Check it again before assigning.');
+    message='Receipt selected by the cashier after a separate check.';
+  }
+  if(source==='confirm'){
     if(kind!=='noMemo'||!order.candidate||row.transaction_hash!==order.candidate.hash||
        String(row.id)!==order.candidate.op||row.transaction.ledger!==order.candidate.ledger||
        Date.parse(row.created_at)!==order.candidate.at){
@@ -66,7 +90,7 @@ export function reconcile(book,order,rows,now=Date.now(),source='lookup'){
   if(order.status==='waiting' && !['closed','expired'].includes(kind)) delete order.candidate;
   if(kind==='paid') {
     order.status='paid';
-    order.payment={...proof,method:manual?'cashier':'memo'};
+    order.payment={...proof,method:manual?'cashier':'memo',...(source==='choose'?{selectedMemo:true}:{})};
     delete order.flag;
     for(const other of book.orders)if(other.candidate?.hash===row.transaction_hash){
       delete other.candidate;
@@ -107,7 +131,7 @@ export function practice(now=Date.now()){
 export function finish(b,now=Date.now()){
   if(!b.orders.some(o=>o.shift===b.shift))throw Error('No tickets in this shift.');
   for(const o of b.orders) if(o.status==='waiting'){o.status='closed';delete o.candidate}
-  b.shift++;b.opened=now;
+  b.shift++;b.opened=now;b.lastScan=null;b.partial=false;b.gap=false;b.skew=false;delete b.scanStart;
 }
 export function summary(b,shift=b.shift){
   const orders=b.orders.filter(o=>o.shift===shift);
@@ -145,4 +169,25 @@ export function publicReceiptChecks(operation){
      summary(sample).paid!==0||summary(sample,1).paid!==1)
     throw Error('Duplicate check incomplete. No sales changed.');
   return {unassigned:first.kind,price:second.kind,replay:third.kind,acrossShifts:true};
+}
+
+// Positive and negative controls on an observed text memo. The expected memo is
+// deliberately copied AFTER receipt, never presented as a real shop checkout.
+export function publicMemoChecks(operation){
+  const memo=operation?.transaction?.memo;
+  if(operation?.transaction?.memo_type!=='text'||typeof memo!=='string'||!memo.trim()||memo.length>128)return null;
+  const at=Date.parse(operation.created_at);
+  if(!Number.isFinite(at))return null;
+  const b=createDesk('Temporary check',operation.to,false,at-10000);
+  const altered=(memo.startsWith('X')?'Z':'X')+memo.slice(1);
+  const wrong=openOrder(b,'Edited expectation',operation.amount,at-5000,altered);
+  const exact=openOrder(b,'Copied expectation',operation.amount,at-5000,memo);
+  const miss=reconcile(b,wrong,[operation],at+1000);
+  const hit=reconcile(b,exact,[operation],at+1100);
+  finish(b,at+1200);
+  const next=openOrder(b,'Reuse check',operation.amount,at+1300,memo+'?');
+  const again=reconcile(b,next,[operation],at+1400);
+  if(miss.kind!=='memo'||hit.kind!=='paid'||again.kind!=='reused'||summary(b,1).paid!==1||summary(b).paid!==0)
+    throw Error('The public memo control did not complete. No shop records changed.');
+  return {different:miss.kind,exact:hit.kind,replay:again.kind};
 }

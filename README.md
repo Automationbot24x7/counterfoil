@@ -1,74 +1,86 @@
 # Counterfoil
 
-Two customers order the same coffee for 1.25 Pi. The first receipt is genuine. Does it also pay for the second coffee?
+Two iced lattes cost **2.50 Pi**. Two payments total **2.50 Pi**. Both carry the memo for ticket **#104**. Would you hand over the drink for **#105**?
 
-Counterfoil checks incoming Pi™ payments against individual shop tickets. A receipt that has already been counted points back to the original sale, even in a later shift. The till runs on one trusted computer. It can read public records but cannot sign transfers, hold funds or identify a payer.
+Counterfoil matches incoming Pi™ payments to shop tickets. It flags a receipt presented twice and two separate payments that name the same ticket. The till runs on one private computer. It never connects to a wallet, holds funds or signs transfers.
 
-[Check the two tickets](docs/03-Tickets.jpg) · [See the shift report](docs/04-Shift-report.jpg) · [Inspect a Mainnet check](docs/06-Receipt-tests.jpg) · [Privacy](PRIVACY.md)
+[Compare two tickets](docs/03-Tickets.jpg) · [Review a payment](docs/09-Assignment.jpg) · [See the archived shift](docs/10-Archive.jpg) · [Check Mainnet](docs/06-Receipt-tests.jpg) · [Privacy](PRIVACY.md)
 
-![The coffee shop has two 1.25 Pi tickets and a receipt that has already been counted.](docs/02-Duplicate.jpg)
+![Two payments total 2.50 Pi. Both name ticket 104, so ticket 105 still needs a receipt.](docs/08-Lunch-rush.jpg)
 
-## Try it without a wallet
+## Try the lunch rush without a wallet
 
-Run `npm start` with Node.js 24 or newer, then open [the local counter](http://127.0.0.1:4387/). No package installation or API key is required. Run `npm test` for the offline tests. The app starts in a practice coffee shop with invented receipts.
+Open Counterfoil in SoloHost. To run from source with a current release of Node.js 24 or newer, run `npm start` in the project folder and open [the local counter](http://127.0.0.1:4387/). There are no packages to install or API keys to enter.
 
-1. On **#104**, select **Reuse a receipt** and then **Compare tickets**. Ticket #102 already used the same transfer. The total stays at **2.70 Pi**.
-2. Return to #104 and choose **Correct payment**. The total becomes **3.95 Pi**.
-3. Choose **Sell another** and keep the 1.25 Pi price. Select **No memo**. The amount matches, but the ticket stays open.
-4. Choose **Compare receipt** and simulate the cashier check. After assignment, **Shift report** shows **3.95 Pi** matched by memo and **1.25 Pi** assigned by the cashier. Download **Sales CSV** and **Checks CSV** separately.
-5. Close the shift and create a new 1.25 Pi ticket. Reuse a receipt again. The original shift is still available and the new shift total stays at zero. **Restart demo** restores the practice example. Live records are separate.
+The app opens on **Incoming** at Monsoon Coffee. All receipts in this exercise are invented. Select **Replay** to start over.
 
-## Run a public check
+1. Follow the two lines to **#104**. **Ordered** and **Incoming** each show **2.50 Pi**. **Matched sales** stays at **0.00 Pi** because both transfers name the same ticket.
+2. Select **Review payment 1**. Only #104 fits. Tick the box to simulate verifying the payment and sale separately, then select **Recheck and assign to #104**.
+3. Look for **One counted. One held.** The cashier has matched **1.25 Pi**. The extra **1.25 Pi** stays unassigned and #105 still needs a receipt. “Held” means excluded from sales. No funds move.
+4. Select **View shift report**. **Receipts CSV** shows the extra payment, **Sales CSV** lists the tickets and **Checks CSV** records decisions. Select **Close shift**, acknowledge the warning and select **Close and start next shift**. The exercise opens the archived report. **Needs review** stays with that shift and its exports.
 
-Select **Check Mainnet** and **Run live check**. The app reads the latest ledger and a sample of up to 100 public payment records. When a suitable direct payment is available, it compares the record to a separate transaction lookup on the same public API.
+### Two more practice cases
 
-If a payment without a memo is available, **See three receipt tests** runs the same matcher against temporary tickets in memory. Equal price and destination trigger a hold. Increasing the requested price by 0.0000001 Pi triggers a mismatch. After a simulated cashier assignment, presenting the receipt in the next shift triggers a duplicate warning. No test alters the shop or moves funds. Samples vary. The counts describe the current sample only.
+- **One payment, two possible tickets.** From the exercise, select **Incoming → No memo case → Review payment**. The payment fits two tickets with the same price. Neither is preselected. Choose a ticket, simulate the separate check and select **Recheck and assign**. The other ticket stays open.
+- **One receipt presented twice.** Select **Counter** to open the separate practice till. If you have changed it, use **Restart demo** first. On #104, select **Reuse a receipt → Compare tickets**. Ticket #102 already used the receipt, so the total stays at **2.70 Pi**. Select **Back to ticket #104 → Correct payment** to reach **3.95 Pi**. **Replay the lunch rush** returns to the first exercise.
 
-## Check a shop payment
+## Check Mainnet without a shop
 
-Use one installation per shop and receiving address. Select **Open live till** and supply a short shop name and the shop’s public Mainnet receiving address. The address is fixed for this installation. Verify the entire address in your wallet. Never provide a passphrase, private key or customer details.
+With read-only checks enabled, select **Check Mainnet → Run live check**. Counterfoil samples up to 100 public records from `api.mainnet.minepi.com` and looks up as many as two transfers by ID on the same API. The screen shows the ledger, counts and test results. If either type is missing, select **Check again** for a later sample.
 
-Create a sale before payment. If the customer’s wallet supports public text memos, ask for the exact seven-character memo on the ticket. Keep the live counter visible. While there are open tickets, Counterfoil checks recent records approximately every ten seconds. It reads up to four pages of 50 records. If the scan cannot cover the full window, automatic matching pauses and the till suggests a transaction lookup.
+| Public payment | First check | Change one detail | Replay next shift |
+| --- | --- | --- | --- |
+| Text memo | Copied memo matches | One changed character fails | Blocked |
+| No memo | Same price and destination require review | A difference of 0.0000001 Pi fails | Blocked after simulated assignment |
 
-| Evidence | Result |
+The test builds temporary tickets **after** observing the transfers and simulates the cashier decision. It tests the matching rules without recording a real sale, moving funds or changing shop history.
+
+## Run a shop
+
+Select **Open live till** and enter the shop name and public Pi receiving address. Compare the full address with your receiving wallet before selecting **Check address and open**. Counterfoil sends the address to the Mainnet API. Once set, the address is fixed for this installation. Never enter a secret or passphrase.
+
+- **Before payment**, select **New sale**, enter the item and price, then select **Create ticket**. Ask for the exact seven-character code only if the sender’s wallet supports a public text memo. Keep personal details out of the memo. Automatic matching requires one successful, single-operation native Pi payment from another wallet with the correct destination, amount and memo within the 30-minute ticket window.
+- **Without a memo**, review the payment in **Incoming**. Expand **Full transaction ID**, compare it with the receiving wallet and independently confirm the sale before choosing a ticket. The till looks up the transfer again before recording a cashier match. To check an individual receipt from an open ticket, use **Check transaction ID** and paste the full 64-character ID.
+- **While trading**, keep the counter visible with open tickets or view **Incoming**. The app checks up to 200 recent records about every ten seconds. An incomplete scan pauses automatic matching. Check the receiving wallet separately for gaps, delays, extra payments or uncertain matches before closing. Archived tickets cannot accept later payments.
+
+A public transaction ID cannot establish who paid. A match cannot prove delivery or confirm your balance. Never request a second payment or issue a refund solely because a ticket remains open.
+
+## Reproduce the checks
+
+Run these commands in the source folder. The tests use temporary data and require no running till. For the full suite, use a shell with `MAINNET_ENABLED` unset so the simulated shop routes are available.
+
+| Command | Evidence |
 | --- | --- |
-| One successful, single-operation native payment from another wallet, with the exact destination, amount, ticket memo and eligible ledger time | The ticket can match automatically. |
-| Previously used transaction ID | Shows the original ticket and leaves the new total unchanged. |
-| Exactly the right amount and destination, but no memo | Use **Check transaction ID** with the full 64-character ID. Compare it in the receiving wallet and establish which sale it belongs to independently. An explicit cashier decision triggers a fresh lookup. |
-| Another memo, multiple operations, wrong destination, underpayment, overpayment, expiry or incomplete records | Leave the sale unresolved and check the wallet separately. |
+| `npm test` | Run the offline test suite. |
+| `node test/proof.mjs` | Exercise the live till code with invented payments and HTTP blocked. Verify the cashier decision, all three exports and rejection of the same receipt next shift. |
+| `node test/proof.mjs --mainnet` | Repeat the optional public checks. A pass requires a fresh sample and all six results. |
+| `npm run verify:history` | Back up and restore 10,000 synthetic sales from 300 shifts. Reusing a receipt from shift 1 leaves shift 301 at 0.00 Pi. |
 
-The ticket window is 30 minutes. Amounts use integer units with seven decimal places. A public receipt can be seen by anyone. A match cannot prove a customer’s identity, delivery or the shop’s balance. Never request a second payment based only on an unmatched ticket.
+Add `--json` to either `proof.mjs` command for structured output. The public check reports missing, stale, disabled or unavailable evidence separately from a failed assertion.
 
-## Storage and deployment
+## Protect receipt history
 
-The server binds to loopback by default and stores SQLite data under `.desk` or `DATA_DIR`. Use `MAINNET_ENABLED=off` for practice only. The live shop and the optional diagnostic make read-only requests to `api.mainnet.minepi.com`. See [Privacy and limits](PRIVACY.md) or open [the local privacy page](http://127.0.0.1:4387/privacy).
+Use one trusted installation per receiving address. Anyone reaching the server can control the till. Keep remote access off and retain the SQLite volume across upgrades. The source server uses loopback and stores data in `.desk` or `DATA_DIR`. Select **Practice only** in SoloHost or set `MAINNET_ENABLED=off` before starting the source server to disable Mainnet requests. See [Privacy and limits](PRIVACY.md).
 
-For a manual container build from this directory, run the following commands.
+On the live counter, select **Shop address → Save private backup**. Protect the unencrypted backup and CSV exports outside the project. The live **Sales CSV** includes full transaction IDs. CSV exports cannot restore the till.
 
-```sh
-docker build -t counterfoil:1.0.0 .
-docker run --name counterfoil -d -p 127.0.0.1:14387:4387 -v counterfoil_data:/data -e MAINNET_ENABLED=on counterfoil:1.0.0
-```
+For a source installation, stop the till and create a sibling folder named `private`. From the source folder, run `node history.mjs backup ../private/shift-01.json`. Choose a new filename each time.
 
-Open [the container counter](http://127.0.0.1:14387/). Keep the named volume across upgrades. If installed through SoloHost, use its controls and avoid running a second copy on the same port. The health endpoint is `/health`.
-
-Anyone who can reach the server can control this till. Keep it on a trusted private computer with remote access off. Keep the data volume and exports private. Receipt reuse checks depend on the retained local history. Deleting that history or starting a separate installation removes that protection.
+To recover, keep the old till stopped. Place your own backup beside a **fresh installation** in its sibling `private` folder. From the new source folder, run `node history.mjs restore ../private/shift-01.json` with the destination’s `DATA_DIR`. Restore refuses to overwrite a live shop. Reconcile later receipts against the wallet before reopening. Only retained history protects against reuse.
 
 Pi™ and Pi Network™ are trademarks of Pi Community Company. Counterfoil is independent.
 
 
 ## Installation files
 
-The [SoloHost package](solohost/) maps loopback port 14387 to the counter and keeps the database in a named volume. The installer offers a practice-only mode. [Version 1.0.0](https://github.com/users/Automationbot24x7/packages/container/package/counterfoil) supports Linux containers on amd64 and arm64.
+The [SoloHost package](solohost/) maps loopback port 14387 to the counter and keeps the database in a named volume. The installer offers a practice-only mode.
 
-To use the published image outside SoloHost, run this from a clean copy of the project with Docker Compose. The command below starts the counter in practice-only mode. To allow read-only Mainnet requests, replace `off` with `on` before running it. Keep the port and volume mapping in the supplied file.
+For Docker Compose outside SoloHost, run the following command from the project folder. It starts the counter in practice-only mode. Replace `off` with `on` to allow read-only Mainnet requests. Keep the port and volume mapping in the supplied file.
 
 ```sh
 MAINNET_ENABLED=off docker compose -f solohost/docker-compose.yml up -d
 ```
 
-The [release run](https://github.com/Automationbot24x7/counterfoil/actions/runs/52549077573) built and tested the two platforms independently. The image index digest is `sha256:17ce10348d43695ccc8a01f156b78b3802a78a21fca261a9dc4fbba183650431`.
+[Counter](docs/01-Counter.jpg) · [Duplicate](docs/02-Duplicate.jpg) · [Shift report](docs/04-Shift-report.jpg) · [Public ledger sample](docs/05-Mainnet-check.jpg) · [Phone layout](docs/07-Mobile.jpg)
 
-[Counter](docs/01-Counter.jpg) · [Public ledger sample](docs/05-Mainnet-check.jpg) · [Phone layout](docs/07-Mobile.jpg)
-
-See the [app license](LICENSE), [runtime notices](notices/) and [installation template license](solohost/LICENSE).
+See the [app license](LICENSE), [runtime and typeface notices](notices/) and [installation template license](solohost/LICENSE).

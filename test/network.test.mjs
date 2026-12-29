@@ -43,10 +43,12 @@ test('Reaching records older than the oldest open ticket stops pagination',async
 });
 test('Diagnostic does not return amounts, addresses, memos or transaction IDs',async t=>{
   const a=row(0,'noMemo'),b=row(1),other=row(2);other.type='create_account';
-  const responses=[page([{sequence:500,closed_at:new Date().toISOString()}]),page([a,b,other]),page([a])];
+  const responses=[page([{sequence:500,closed_at:new Date().toISOString()}]),page([a,b,other]),page([a]),page([b])];
   const calls=mock(t,i=>responses[i-1]);const p=await probeMainnet();
   assert.equal(p.checked,true);assert.equal(p.direct,2);assert.equal(p.sample,3);assert.equal(p.noMemo,1);
-  assert.deepEqual(Object.keys(p).sort(),['checked','closed','direct','ledger','noMemo','observed','sample','tests'].sort());
+  assert.deepEqual(Object.keys(p).sort(),['checked','closed','direct','ledger','noMemo','observed','sample','tests','memoTests','lookups'].sort());
+  assert.deepEqual(p.memoTests,{different:'memo',exact:'paid',replay:'reused'});
+  assert.equal(p.lookups,2);assert.ok(!JSON.stringify(p).includes(b.transaction.memo));
   assert.deepEqual(p.tests,{unassigned:'noMemo',price:'amount',replay:'reused',acrossShifts:true});
   assert.ok(calls[2].includes('/transactions/'+a.transaction_hash));assert.ok(!JSON.stringify(p).includes(wallet));
 });

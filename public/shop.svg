@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250">
+  <defs>
+    <g id="lamp" stroke="#17382f" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0v20" fill="none"/>
+      <circle cy="31" r="6" fill="#faf6ea"/>
+      <path d="M-14 28Q-11 17 0 17T14 28Z" fill="#cf4b28"/>
+    </g>
+    <g id="rim" stroke="#17382f" fill="none">
+      <circle r="36" stroke-width="5"/>
+      <path d="M-32 0h64M0-32v64M-23-23l46 46M-23 23l46-46" stroke-width="1.5"/>
+      <circle r="4.5" fill="#17382f"/>
+    </g>
+    <g id="cup" stroke="#17382f" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M8 1q12-2 8 5-2 4-9 3" fill="none"/>
+      <path d="M-10 0H10Q10 13 0 13T-10 0Z" fill="#faf6ea"/>
+      <path d="M-14 14h28" stroke-linecap="round"/>
+    </g>
+    <g id="pot" stroke="#17382f" stroke-linejoin="round" stroke-width="3.5">
+      <path d="M-4-34Q-29-90-48-81q4 27 44 47M1-34Q17-83 39-83q-2 28-38 49M0-30Q-20-96 1-106q18 26-1 76" fill="#257562"/>
+      <path d="M-3-33Q-21-64-45-57q7 21 42 24M4-34q11-27 43-20-10 19-43 20" fill="#9ac4a1"/>
+      <path d="M-22-31H22L16 0h-31Z" fill="#cf4b28"/>
+      <path d="M-26-35h52v10h-52Z" fill="#faf6ea"/>
+      <path d="M-13-20l3 15m5-15 2 15" fill="none" stroke-width="2"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Uneven ink under the pavement -->
+    <path fill="#17382f" d="M7 233q93-3 149-2l202-2 266 2 69 3-320 4-281-1Z"/>
+    <path d="M100 242h83m13 0h21m117 1h197m13-1h31M54 244h21" fill="none" stroke="#397963" stroke-width="2.5"/>
+
+    <!-- Morning sky -->
+    <circle cx="63" cy="83" r="19" fill="#cf4b28"/>
+    <path d="M20 100h50m9 0h10m-61 7h21" stroke="#17382f" stroke-width="3.5"/>
+    <path d="M75 33q9-1 16 8 6-12 20-13M24 55q8-1 14 6 5-8 14-9" fill="none" stroke="#17382f" stroke-width="4"/>
+
+    <!-- Coconut palm -->
+    <path d="M578 231q36-91 30-178l9-5q12 87-19 183Z" fill="#9dc4a0" stroke="#17382f" stroke-width="4"/>
+    <path d="M579 231q37-95 29-177l5 2q6 94-24 175Z" fill="#17382f"/>
+    <path d="M593 203l11-3m-7-16 11-3m-7-15 10-3m-7-15 11-3m-9-14 10-2m-8-15 10-2m-7-14 8-2m-8-14 6-2" stroke="#17382f" stroke-width="3"/>
+    <g fill="#17382f">
+      <path d="M613 56Q548 34 519 66q6-23 30-30l1 9 6-11q29-4 57 22"/>
+      <path d="M612 57q-26-41-69-40 21-13 44-3l-2 8 8-5q16 8 19 40"/>
+      <path d="M612 56Q650 15 693 66l-23-10-6-10 1 8-20-5-5-6-1 6Z"/>
+      <path d="M612 53q31 19 21 69l-7-25 3-11-5 6Z"/>
+    </g>
+    <g fill="#257562" stroke="#17382f" stroke-width="2.5">
+      <path d="M611 54q-4-36 45-50-19 13-25 27l-7 1 4 5Z"/>
+      <path d="M612 53q54-6 64 49l-13-16 1-9-7 5q-22-19-45-29Z"/>
+      <path d="M611 54q-42-4-58 49l17-18 1-10 4 5 12-11 1-6 4 3Z"/>
+      <path d="M609 55q-30 28-17 73l6-26-4-9 6 2Z"/>
+    </g>
+    <g fill="#cf4b28" stroke="#17382f" stroke-width="2.5">
+      <circle cx="607" cy="59" r="6"/><circle cx="619" cy="58" r="5"/>
+    </g>
+
+    <!-- Plaster parapet, moulded cornices and open brickwork -->
+    <g stroke="#17382f" stroke-width="4">
+      <path fill="#faf6ea" d="M141 226V31h77v-8h73q13-18 41-18t41 18h73v8h77v195Z"/>
+      <path d="M144 37h81v-8h73q11-15 34-15t34 15h73v8h80" fill="none" stroke="#629d83" stroke-width="5"/>
+      <path d="M138 24h84v9h-84zm304 0h84v9h-84z" fill="#9ac4a1"/>
+      <path d="M229 25h62m82 0h62" fill="none"/>
+      <path fill="#257562" d="M310 37a23 19 0 0 1 46 0Z"/>
+      <path d="M333 37V22m0 16-13-12m13 12 13-12" stroke="#faf6ea" stroke-width="2.5"/>
+      <path d="M160 42h44m32-6h44m103 0h44m34 6h44" fill="none" stroke-dasharray="5 9" stroke-width="5"/>
+      <path d="M132 46h402v12H132Z" fill="#9ac4a1"/>
+      <path d="M139 56h387v166H139Z" fill="#faf6ea"/>
+      <path fill="#9ac4a1" d="M139 93h387v24H139Z"/>
+      <path fill="#9ac4a1" d="M145 114h11v100h-11zm222 0h11v100h-11zm139 0h14v100h-14z" stroke="none"/>
+      <path d="M172 216v-62q0-43 87-43t87 43v62Z" fill="#94bea1"/>
+      <path d="M181 214v-58q0-36 78-36t78 36v58Z" fill="#215445"/>
+      <path d="M193 149q21-20 66-20t66 20" fill="none" stroke="#86b497" stroke-width="3"/>
+      <path d="M197 150h122m-59-23v22m-27-19 10 19m45-19-10 19" fill="none" stroke="#86b497" stroke-width="3"/>
+      <path d="M385 222v-63q0-47 57-47t57 47v63Z" fill="#257562"/>
+      <path d="M394 157q0-37 48-37t48 37Z" fill="#abd1ad"/>
+      <path d="M443 158v-36m0 36-31-31m31 31 31-31m-78 14 47 17 45-17" fill="none" stroke-width="3"/>
+      <path d="M394 164h41v35h-41zm55 0h41v35h-41z" fill="#9ac4a1"/>
+      <path d="M400 189l18-18m-9 21 17-17m31 10 14-14m-9 21 20-20" stroke="#faf6ea" stroke-width="3"/>
+      <path d="M442 161v59m-46-12h35m22 0h35" fill="none"/>
+      <path d="M378 219h128v9H378Z" fill="#faf6ea"/>
+    </g>
+    <circle cx="434" cy="190" r="3.8" fill="#faf6ea"/>
+    <circle cx="450" cy="190" r="3.8" fill="#faf6ea"/>
+    <use href="#lamp" transform="translate(213 112)"/>
+    <use href="#lamp" transform="translate(306 112)"/>
+    <!-- Serving hatch -->
+    <g stroke="#17382f" stroke-width="3">
+      <path d="M239 159h41q4 0 4 4v20h-49v-20q0-4 4-4Z" fill="#cf4b28"/>
+      <path d="M241 171h37v10h-37Z" fill="#faf6ea"/>
+      <path d="M249 170v6m19-6v6m-16-18h16" stroke="#17382f"/>
+      <path d="M246 155h26" stroke="#faf6ea" stroke-width="4"/>
+      <circle cx="242" cy="165" r="2" fill="#faf6ea" stroke="none"/>
+      <use href="#cup" transform="translate(210 168)"/>
+      <use href="#cup" transform="translate(309 168)"/>
+      <path d="M165 184h190v11H165Z" fill="#faf6ea"/>
+      <path d="M172 196h174v25H172Z" fill="#257562"/>
+      <path d="M181 201v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14m13-14v14" stroke="#a5cfaf"/>
+      <path d="M129 223h408v9H129Z" fill="#a5c5a1" stroke-width="4"/>
+    </g>
+
+    <!-- Striped canvas canopy -->
+    <path d="M138 53h389l23 40v7H116v-7Z" fill="#faf6ea" stroke="#17382f" stroke-width="4"/>
+    <path fill="#17604b" d="M139 54h26l-19 42h-29Zm52 0h26l-13 42h-29Zm52 0h26l-7 42h-29Zm52 0h26l-1 42h-29Zm52 0h26l5 42h-29Zm52 0h26l11 42h-29Zm52 0h26l17 42h-29Zm52 0h24l24 42h-28Z"/>
+    <path fill="#faf6ea" stroke="#17382f" stroke-width="3.5" d="M116 95h435v7q-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0-14 22-29 0Z"/>
+    <path fill="#17382f" d="M116 95h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Zm58 0h29v8q-14 20-29 0Z"/>
+    <path d="M127 83h413" fill="none" stroke="#17382f" stroke-dasharray="4 7" stroke-width="1.8"/>
+
+    <!-- Planters -->
+    <path d="M548 230q-17-21-7-44 24 6 30 27 4-39 21-31 13-18 27-6 23-28 34-5 17 19-5 41 31-10 37 17Z" fill="#367f61" stroke="#17382f" stroke-width="4"/>
+    <path d="M564 229q-11-36-24-42m66 43q11-39 42-58m-23 57q27-23 45-15" fill="none" stroke="#9ac4a1" stroke-width="4"/>
+    <path d="M616 180q12-33 25-42-22 0-39 20m-10 40q-39-13-37-29 23 0 37 17" fill="#17382f"/>
+    <use href="#pot" transform="translate(529 231) scale(1.03 1)"/>
+    <use href="#pot" transform="translate(365 231) scale(.64 .62)"/>
+
+    <!-- A roadster with a step-through frame -->
+    <g transform="translate(-2 39) scale(.83)">
+    <use href="#rim" transform="translate(59 196)"/>
+    <use href="#rim" transform="translate(173 196)"/>
+    <path d="M59 196l34-48 17 48Zm114 0-26-72 15-8 7 5m-64 61 48-41M93 148l-5-15m22 63 46-46" fill="none" stroke="#17382f" stroke-width="6"/>
+    <path d="M79 133q-4-10 21-5l5 5Z" fill="#17382f" stroke="#17382f" stroke-width="3"/>
+    <path d="M23 163q35-33 70 4m50-1q37-32 66 11m-99 19 10 9h9" fill="none" stroke="#17382f" stroke-width="4"/>
+    <circle cx="110" cy="196" r="10" fill="#faf6ea" stroke="#17382f" stroke-width="4"/>
+    <path d="M154 130h35l-6 20h-22Z" fill="#cf4b28" stroke="#17382f" stroke-width="3.5"/>
+    <path d="M162 137h19" fill="none" stroke="#faf6ea" stroke-width="2.5"/>
+    <path d="M23 145h48l5 5-53 0Z" fill="#17382f"/>
+    </g>
+  </g>
+</svg>
