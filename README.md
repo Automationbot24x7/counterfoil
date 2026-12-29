@@ -4,7 +4,7 @@ Two iced lattes cost **2.50 Pi**. Two payments total **2.50 Pi**. Both carry the
 
 Counterfoil matches incoming Pi™ payments to shop tickets. It flags a receipt presented twice and two separate payments that name the same ticket. The till runs on one private computer. It never connects to a wallet, holds funds or signs transfers.
 
-[Compare two tickets](docs/03-Tickets.jpg) · [Review a payment](docs/09-Assignment.jpg) · [See the archived shift](docs/10-Archive.jpg) · [Check Mainnet](docs/06-Receipt-tests.jpg) · [Privacy](PRIVACY.md)
+[Watch the walkthrough](https://youtu.be/D45tS-CCxPc) · [Compare two tickets](docs/03-Tickets.jpg) · [Review a payment](docs/09-Assignment.jpg) · [See the archived shift](docs/10-Archive.jpg) · [Check Mainnet](docs/06-Receipt-tests.jpg) · [Privacy](PRIVACY.md)
 
 ![Two payments total 2.50 Pi. Both name ticket 104, so ticket 105 still needs a receipt.](docs/08-Lunch-rush.jpg)
 
@@ -74,6 +74,8 @@ Pi™ and Pi Network™ are trademarks of Pi Community Company. Counterfoil is i
 ## Installation files
 
 The [SoloHost package](solohost/) maps loopback port 14387 to the counter and keeps the database in a named volume. The installer offers a practice-only mode.
+
+[Version 1.1.0](https://github.com/users/Automationbot24x7/packages/container/package/counterfoil) supports Linux containers on amd64 and arm64. The [release run](https://github.com/Automationbot24x7/counterfoil/actions/runs/52560755979) built and tested both platforms. The image index digest is `sha256:46c549adcb565f142b4660ae63447847b60b8f4ed6fe038b2cb6bed2b252d657`.
 
 For Docker Compose outside SoloHost, run the following command from the project folder. It starts the counter in practice-only mode. Replace `off` with `on` to allow read-only Mainnet requests. Keep the port and volume mapping in the supplied file.
 
